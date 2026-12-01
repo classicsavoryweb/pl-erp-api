@@ -47,7 +47,13 @@ class OffenseController extends Controller
 
     public function getOffenses(Request $request) {
         try {
-            $offenses = Offense::where("status", "active")->get();
+            $offenses = Offense::where("status", "active");
+
+            if ($request->has("subcategory") && $request->subcategory !== "all") {
+                $offenses = $offenses->where("subcategory", $request->subcategory);
+            }
+
+            $offenses = $offenses->get();
 
             return $this->sendResponse([ "offenses" => $offenses]);
         } catch (Exception $e) {
