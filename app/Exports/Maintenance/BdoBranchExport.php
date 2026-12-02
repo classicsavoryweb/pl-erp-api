@@ -4,7 +4,7 @@ namespace App\Exports\Maintenance;
 
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
-use Ramsey\Collection\Collection;
+use Illuminate\Database\Eloquent\Collection;
 
 class BdoBranchExport implements FromCollection, WithHeadings
 {
