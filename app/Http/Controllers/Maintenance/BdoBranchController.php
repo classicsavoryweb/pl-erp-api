@@ -7,7 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\BdoBranch;
 use Exception;
 use Illuminate\Http\Request;
-use Maatwebsite\Excel\Excel;
+use Maatwebsite\Excel\Facades\Excel;
 
 class BdoBranchController extends Controller
 {

@@ -9,14 +9,13 @@ use Ramsey\Collection\Collection;
 class BdoBranchExport implements FromCollection, WithHeadings
 {
     protected Collection $branches;
-    protected array $minimumRates;
 
     public function __construct(Collection $branches)
     {
         $this->branches = $branches;
     }
 
-        public function collection()
+    public function collection()
     {
         return $this->branches->map(function ($branch) {
             return [
