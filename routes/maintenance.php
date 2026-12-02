@@ -6,6 +6,7 @@ use App\Http\Controllers\Maintenance\AdjustmentTypeController;
 use App\Http\Controllers\Maintenance\ATDAccessTypeController;
 use App\Http\Controllers\Maintenance\AgencyController;
 use App\Http\Controllers\Maintenance\BankAccountTypeController;
+use App\Http\Controllers\Maintenance\BdoBranchController;
 use App\Http\Controllers\Maintenance\BranchController;
 use App\Http\Controllers\Maintenance\CoeReasonController;
 use App\Http\Controllers\Maintenance\CSHubTransactionTypeController;
@@ -318,4 +319,11 @@ Route::middleware('auth:sanctum')->group(function() {
     Route::get("/export-all-petty-cash-custodians", [PettyCashCustodianController::class, "exportAllCustodians"]);
     Route::middleware(["permission:perform_petty_cash_custodian"])->post("/create-petty-cash-custodian", [PettyCashCustodianController::class, "createCustodian"]);
     Route::middleware(["permission:perform_petty_cash_custodian"])->post("/edit-petty-cash-custodian/{id}", [PettyCashCustodianController::class, "editCustodian"]);
+
+    //bdo branches
+    Route::get("/get-all-bdo-branches", [BdoBranchController::class, "getAllBdoBranches"]);
+    Route::get("/export-bdo-branches", [BdoBranchController::class, "exportBdoBranches"]);
+    Route::get("/delete-bdo-branch/{id}", [BdoBranchController::class, "deleteBdoBranch"]);
+    Route::middleware(["permission:perform_bdo_branches"])->post("/create-bdo-branch", [BdoBranchController::class, "createBdoBranch"]);
+    Route::middleware(["permission:perform_bdo_branches"])->post("/edit-bdo-branch/{id}", [BdoBranchController::class, "editBdoBranch"]);
 });

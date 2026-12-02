@@ -42,18 +42,20 @@ class PermissionSeeder extends Seeder
         Permission::updateOrCreate(["name" => "perform_positions"], ["module" => "maintenance", "submodule" => "positions"]);
         Permission::updateOrCreate(["name" => "view_branches"], ["module" => "maintenance", "submodule" => "branches"]);
         Permission::updateOrCreate(["name" => "view_region"], ["module" => "maintenance", "submodule" => "region"]);
-        $legacyPerformBranches = Permission::where("name", "perform_branches")->first();
-        $createBranches = Permission::updateOrCreate(["name" => "create_branches"], ["module" => "maintenance", "submodule" => "branches"]);
-        if ($legacyPerformBranches) {
-            foreach ($legacyPerformBranches->roles as $role) {
-                $role->givePermissionTo($createBranches);
-            }
-            $legacyPerformBranches->delete();
-        }
+        // $legacyPerformBranches = Permission::where("name", "perform_branches")->first();
+        // $createBranches = Permission::updateOrCreate(["name" => "create_branches"], ["module" => "maintenance", "submodule" => "branches"]);
+        // if ($legacyPerformBranches) {
+        //     foreach ($legacyPerformBranches->roles as $role) {
+        //         $role->givePermissionTo($createBranches);
+        //     }
+        //     $legacyPerformBranches->delete();
+        // }
         Permission::where("name", "edit_branches")->delete();
         Permission::updateOrCreate(["name" => "perform_region"], ["module" => "maintenance", "submodule" => "region"]);
         Permission::updateOrCreate(["name" => "edit_branches_all"], ["module" => "maintenance", "submodule" => "branches"]);
         Permission::updateOrCreate(["name" => "edit_branches_oic"], ["module" => "maintenance", "submodule" => "branches"]);
+        Permission::updateOrCreate(["name" => "view_bdo_branches"], ["module" => "maintenance", "submodule" => "bdo_branches"]);
+        Permission::updateOrCreate(["name" => "perform_bdo_branches"], ["module" => "maintenance", "submodule" => "bdo_branches"]);
         Permission::updateOrCreate(["name" => "view_employee_status"], ["module" => "maintenance", "submodule" => "employee_status"]);
         Permission::updateOrCreate(["name" => "perform_employee_status"], ["module" => "maintenance", "submodule" => "employee_status"]);
         Permission::updateOrCreate(["name" => "view_stations"], ["module" => "maintenance", "submodule" => "stations"]);
@@ -290,66 +292,68 @@ class PermissionSeeder extends Seeder
         Permission::updateOrCreate(["name" => "perform_reports_bank_account_history"], ["module" => "reports", "submodule" => "bank_account_history"]);
 
 
-        //uniform (maintenance)
-        Permission::updateOrCreate(["name" => "view_maintenance_suppliers"], ["module" => "maintenance", "submodule" => "suppliers"]);
-        Permission::updateOrCreate(["name" => "perform_maintenance_suppliers"], ["module" => "maintenance", "submodule" => "suppliers"]);
-        Permission::updateOrCreate(["name" => "view_maintenance_sizes"], ["module" => "maintenance", "submodule" => "sizes"]);
-        Permission::updateOrCreate(["name" => "perform_maintenance_sizes"], ["module" => "maintenance", "submodule" => "sizes"]);
-        //uniform module (section)
-        Permission::updateOrCreate(["name" => "view_uniform_module"], ["module" => "uniform", "submodule" => "module_access"]);
-        Permission::updateOrCreate(["name" => "view_uniform_item_masterlist"], ["module" => "uniform", "submodule" => "item_masterlist"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_item_masterlist"], ["module" => "uniform", "submodule" => "item_masterlist"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_item_masterlist_create"], ["module" => "uniform", "submodule" => "item_masterlist"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_item_masterlist_edit"], ["module" => "uniform", "submodule" => "item_masterlist"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_item_masterlist_export"], ["module" => "uniform", "submodule" => "item_masterlist"]);
-        Permission::updateOrCreate(["name" => "view_uniform_request_and_issuance"], ["module" => "uniform", "submodule" => "request_and_issuance"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_request_and_issuance"], ["module" => "uniform", "submodule" => "request_and_issuance"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_request_and_issuance_create"], ["module" => "uniform", "submodule" => "request_and_issuance"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_request_and_issuance_export"], ["module" => "uniform", "submodule" => "request_and_issuance"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_request_and_issuance_cancel"], ["module" => "uniform", "submodule" => "request_and_issuance"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_request_and_issuance_review"], ["module" => "uniform", "submodule" => "request_and_issuance"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_request_and_issuance_post"], ["module" => "uniform", "submodule" => "request_and_issuance"]);
-        Permission::updateOrCreate(["name" => "view_uniform_replenishment_request"], ["module" => "uniform", "submodule" => "replenishment_request"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_replenishment_request"], ["module" => "uniform", "submodule" => "replenishment_request"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_replenishment_request_create"], ["module" => "uniform", "submodule" => "replenishment_request"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_replenishment_request_export"], ["module" => "uniform", "submodule" => "replenishment_request"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_replenishment_request_review"], ["module" => "uniform", "submodule" => "replenishment_request"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_replenishment_request_post"], ["module" => "uniform", "submodule" => "replenishment_request"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_replenishment_request_cancel"], ["module" => "uniform", "submodule" => "replenishment_request"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_replenishment_request_close"], ["module" => "uniform", "submodule" => "replenishment_request"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_replenishment_request_replace_supplier"], ["module" => "uniform", "submodule" => "replenishment_request"]);
-        Permission::updateOrCreate(["name" => "view_uniform_receiving_stocks"], ["module" => "uniform", "submodule" => "receiving_stocks"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_receiving_stocks"], ["module" => "uniform", "submodule" => "receiving_stocks"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_receiving_stocks_create"], ["module" => "uniform", "submodule" => "receiving_stocks"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_receiving_stocks_export"], ["module" => "uniform", "submodule" => "receiving_stocks"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_receiving_stocks_cancel"], ["module" => "uniform", "submodule" => "receiving_stocks"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_receiving_stocks_review"], ["module" => "uniform", "submodule" => "receiving_stocks"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_receiving_stocks_post"], ["module" => "uniform", "submodule" => "receiving_stocks"]);
-        Permission::updateOrCreate(["name" => "view_uniform_weighted_average"], ["module" => "uniform", "submodule" => "weighted_average"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_weighted_average"], ["module" => "uniform", "submodule" => "weighted_average"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_weighted_average_create"], ["module" => "uniform", "submodule" => "weighted_average"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_weighted_average_export"], ["module" => "uniform", "submodule" => "weighted_average"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_weighted_average_cancel"], ["module" => "uniform", "submodule" => "weighted_average"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_weighted_average_update_status"], ["module" => "uniform", "submodule" => "weighted_average"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_weighted_average_update_price"], ["module" => "uniform", "submodule" => "weighted_average"]);
-        Permission::updateOrCreate(["name" => "view_uniform_physical_count"], ["module" => "uniform", "submodule" => "physical_count"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_physical_count"], ["module" => "uniform", "submodule" => "physical_count"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_physical_count_create"], ["module" => "uniform", "submodule" => "physical_count"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_physical_count_export"], ["module" => "uniform", "submodule" => "physical_count"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_physical_count_cancel"], ["module" => "uniform", "submodule" => "physical_count"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_physical_count_update_quantity"], ["module" => "uniform", "submodule" => "physical_count"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_physical_count_review"], ["module" => "uniform", "submodule" => "physical_count"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_physical_count_post"], ["module" => "uniform", "submodule" => "physical_count"]);
-        Permission::updateOrCreate(["name" => "view_uniform_variance_report"], ["module" => "uniform", "submodule" => "variance_report"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_variance_report"], ["module" => "uniform", "submodule" => "variance_report"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_variance_report_create"], ["module" => "uniform", "submodule" => "variance_report"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_variance_report_export"], ["module" => "uniform", "submodule" => "variance_report"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_variance_report_cancel"], ["module" => "uniform", "submodule" => "variance_report"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_variance_report_review"], ["module" => "uniform", "submodule" => "variance_report"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_variance_report_post"], ["module" => "uniform", "submodule" => "variance_report"]);
-        Permission::updateOrCreate(["name" => "view_uniform_period_lock"], ["module" => "maintenance", "submodule" => "period_lock"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_period_lock"], ["module" => "maintenance", "submodule" => "period_lock"]);
-        Permission::updateOrCreate(["name" => "view_uniform_free_uniform_limit"], ["module" => "maintenance", "submodule" => "free_uniform_limit"]);
-        Permission::updateOrCreate(["name" => "perform_uniform_free_uniform_limit"], ["module" => "maintenance", "submodule" => "free_uniform_limit"]);
+        // //uniform (maintenance)
+        // Permission::updateOrCreate(["name" => "view_maintenance_suppliers"], ["module" => "maintenance", "submodule" => "suppliers"]);
+        // Permission::updateOrCreate(["name" => "perform_maintenance_suppliers"], ["module" => "maintenance", "submodule" => "suppliers"]);
+        // Permission::updateOrCreate(["name" => "view_maintenance_sizes"], ["module" => "maintenance", "submodule" => "sizes"]);
+        // Permission::updateOrCreate(["name" => "perform_maintenance_sizes"], ["module" => "maintenance", "submodule" => "sizes"]);
+        // //uniform module (section)
+        // Permission::updateOrCreate(["name" => "view_uniform_module"], ["module" => "uniform", "submodule" => "module_access"]);
+        // Permission::updateOrCreate(["name" => "view_uniform_item_masterlist"], ["module" => "uniform", "submodule" => "item_masterlist"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_item_masterlist"], ["module" => "uniform", "submodule" => "item_masterlist"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_item_masterlist_create"], ["module" => "uniform", "submodule" => "item_masterlist"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_item_masterlist_edit"], ["module" => "uniform", "submodule" => "item_masterlist"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_item_masterlist_export"], ["module" => "uniform", "submodule" => "item_masterlist"]);
+        // Permission::updateOrCreate(["name" => "view_uniform_request_and_issuance"], ["module" => "uniform", "submodule" => "request_and_issuance"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_request_and_issuance"], ["module" => "uniform", "submodule" => "request_and_issuance"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_request_and_issuance_create"], ["module" => "uniform", "submodule" => "request_and_issuance"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_request_and_issuance_export"], ["module" => "uniform", "submodule" => "request_and_issuance"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_request_and_issuance_cancel"], ["module" => "uniform", "submodule" => "request_and_issuance"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_request_and_issuance_review"], ["module" => "uniform", "submodule" => "request_and_issuance"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_request_and_issuance_post"], ["module" => "uniform", "submodule" => "request_and_issuance"]);
+        // Permission::updateOrCreate(["name" => "view_uniform_replenishment_request"], ["module" => "uniform", "submodule" => "replenishment_request"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_replenishment_request"], ["module" => "uniform", "submodule" => "replenishment_request"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_replenishment_request_create"], ["module" => "uniform", "submodule" => "replenishment_request"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_replenishment_request_export"], ["module" => "uniform", "submodule" => "replenishment_request"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_replenishment_request_review"], ["module" => "uniform", "submodule" => "replenishment_request"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_replenishment_request_post"], ["module" => "uniform", "submodule" => "replenishment_request"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_replenishment_request_cancel"], ["module" => "uniform", "submodule" => "replenishment_request"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_replenishment_request_close"], ["module" => "uniform", "submodule" => "replenishment_request"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_replenishment_request_replace_supplier"], ["module" => "uniform", "submodule" => "replenishment_request"]);
+        // Permission::updateOrCreate(["name" => "view_uniform_receiving_stocks"], ["module" => "uniform", "submodule" => "receiving_stocks"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_receiving_stocks"], ["module" => "uniform", "submodule" => "receiving_stocks"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_receiving_stocks_create"], ["module" => "uniform", "submodule" => "receiving_stocks"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_receiving_stocks_export"], ["module" => "uniform", "submodule" => "receiving_stocks"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_receiving_stocks_cancel"], ["module" => "uniform", "submodule" => "receiving_stocks"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_receiving_stocks_review"], ["module" => "uniform", "submodule" => "receiving_stocks"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_receiving_stocks_post"], ["module" => "uniform", "submodule" => "receiving_stocks"]);
+        // Permission::updateOrCreate(["name" => "view_uniform_weighted_average"], ["module" => "uniform", "submodule" => "weighted_average"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_weighted_average"], ["module" => "uniform", "submodule" => "weighted_average"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_weighted_average_create"], ["module" => "uniform", "submodule" => "weighted_average"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_weighted_average_export"], ["module" => "uniform", "submodule" => "weighted_average"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_weighted_average_cancel"], ["module" => "uniform", "submodule" => "weighted_average"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_weighted_average_update_status"], ["module" => "uniform", "submodule" => "weighted_average"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_weighted_average_update_price"], ["module" => "uniform", "submodule" => "weighted_average"]);
+        // Permission::updateOrCreate(["name" => "view_uniform_physical_count"], ["module" => "uniform", "submodule" => "physical_count"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_physical_count"], ["module" => "uniform", "submodule" => "physical_count"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_physical_count_create"], ["module" => "uniform", "submodule" => "physical_count"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_physical_count_export"], ["module" => "uniform", "submodule" => "physical_count"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_physical_count_cancel"], ["module" => "uniform", "submodule" => "physical_count"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_physical_count_update_quantity"], ["module" => "uniform", "submodule" => "physical_count"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_physical_count_review"], ["module" => "uniform", "submodule" => "physical_count"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_physical_count_post"], ["module" => "uniform", "submodule" => "physical_count"]);
+        // Permission::updateOrCreate(["name" => "view_uniform_variance_report"], ["module" => "uniform", "submodule" => "variance_report"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_variance_report"], ["module" => "uniform", "submodule" => "variance_report"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_variance_report_create"], ["module" => "uniform", "submodule" => "variance_report"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_variance_report_export"], ["module" => "uniform", "submodule" => "variance_report"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_variance_report_cancel"], ["module" => "uniform", "submodule" => "variance_report"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_variance_report_review"], ["module" => "uniform", "submodule" => "variance_report"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_variance_report_post"], ["module" => "uniform", "submodule" => "variance_report"]);
+        // Permission::updateOrCreate(["name" => "view_uniform_period_lock"], ["module" => "maintenance", "submodule" => "period_lock"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_period_lock"], ["module" => "maintenance", "submodule" => "period_lock"]);
+        // Permission::updateOrCreate(["name" => "view_uniform_free_uniform_limit"], ["module" => "maintenance", "submodule" => "free_uniform_limit"]);
+        // Permission::updateOrCreate(["name" => "perform_uniform_free_uniform_limit"], ["module" => "maintenance", "submodule" => "free_uniform_limit"]);
+
+        
     }
 }
