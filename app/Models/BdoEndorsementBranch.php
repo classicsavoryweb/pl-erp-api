@@ -18,4 +18,8 @@ class BdoEndorsementBranch extends Model
     public function bdo_branch() {
         return $this->belongsTo(BdoBranch::class, "bdo_branch_id", "id");
     }
+
+    public function photoline_branch(){
+        return $this->belongsTo(Branch::class, "photoline_branch_id","id");
+    }
 }
