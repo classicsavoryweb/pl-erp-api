@@ -200,7 +200,7 @@ class EmployeeController extends Controller
             $employee->flexible_schedule = $employee->schedule->flexible_schedule ?? "";
             $employee->basic_salary = $employee->monthlySalary();
             $employee->daily_rate = $employee->schedule ? $employee->dailySalary() : 0;
-            $this->appendOicToCurrentPosition($employee);
+            // $this->appendOicToCurrentPosition($employee);
 
             try {
                 $storage = Storage::disk("hr_system_folder");

@@ -132,7 +132,7 @@ class EmployeeTrackingExport implements FromCollection, WithHeadings
                 if (in_array($column, ['date_hired', 'regularization_date', 'separation_date', 'birthday']) && $value) {
                     $value = Carbon::parse($value)->format('m/d/Y');
                 }
-                $value = $this->appendOicToPosition($employee, $column, $value);
+                // $value = $this->appendOicToPosition($employee, $column, $value);
                 $row[] = $value;
             }
 
