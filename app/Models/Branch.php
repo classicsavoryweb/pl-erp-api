@@ -120,6 +120,10 @@ class Branch extends Model
         return $this->hasMany(Payroll::class, "timekeeping_branch_id", "id");
     }
 
+    public function bdo_endorsement_branches(){
+        return $this->hasMany(BdoEndorsementBranch::class,'photoline_branch_id','id');
+    }
+
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()

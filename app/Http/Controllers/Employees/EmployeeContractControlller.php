@@ -154,8 +154,9 @@ class EmployeeContractControlller extends Controller
             $contract = Contract::find($id);
             $employee = $contract->employee()->first();
             $position = $employee->current_position()->first();
-            $branch = $employee->current_branch()->first();
-
+            $branch = $employee->current_branch()
+                ->with('bdo_endorsement_branches.bdo_branch')
+                ->first();
             $date1 = Carbon::parse($contract->contract_start_date);
             $date2 = Carbon::parse($contract->contract_end_date);
             $duration = $date1->diffInMonths($date2);
@@ -213,6 +214,10 @@ class EmployeeContractControlller extends Controller
                 "branch" => $branch->name ?? null,
                 "branch_location" => $branch->location ?? "",
                 "branch_address" => $branch->address ?? "",
+                "bdo_branches" => $branch?->bdo_endorsement_branches
+                ->map(function ($endorsement) {
+                    return $endorsement->bdo_branch;
+                })->values() ?? [],
                 "salary_amount" => $salary_amount
             ]);
         } catch (Exception $e) {
