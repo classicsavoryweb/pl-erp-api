@@ -36,7 +36,7 @@ class ScheduleTimeImport implements ToCollection, WithHeadingRow, WithMultipleSh
     {
         $excludedCount = 0;
         $importedCount = 0;
-
+        Log::info($collection);
         foreach ($collection as $row) {
             $employee = Employee::where("biometric_number", (string) $row["employee_id"])
             ->where("biometric_number", "!=", "")
