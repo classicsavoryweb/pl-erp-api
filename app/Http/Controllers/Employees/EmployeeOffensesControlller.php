@@ -148,7 +148,6 @@ class EmployeeOffensesControlller extends Controller
             "offense_action" => "required",
             "date_served_ao" => "required",
             "suspension_dates" => "required",
-            "date_served_da" => "required",
             "attachments" => "nullable|array",
             "attachments.*" => "file|max:10240|mimes:pdf,jpg,jpeg,png,doc,docx",
             "removed_attachment_ids" => "nullable|array",
