@@ -6,7 +6,6 @@ use App\Models\Branch;
 use App\Models\Employee;
 use App\Models\ScheduleTime;
 use Illuminate\Support\Collection;
-use Log;
 use Maatwebsite\Excel\Concerns\ToCollection;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
 use Maatwebsite\Excel\Concerns\WithMultipleSheets;
@@ -37,7 +36,6 @@ class ScheduleTimeImport implements ToCollection, WithHeadingRow, WithMultipleSh
     {
         $excludedCount = 0;
         $importedCount = 0;
-        Log::info($collection);
         foreach ($collection as $row) {
             $employee = Employee::where("biometric_number", (string) $row["employee_id"])
             ->where("biometric_number", "!=", "")
