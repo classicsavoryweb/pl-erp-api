@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Employees;
 
 use App\Http\Controllers\Controller;
+use App\Models\BankAccountType;
 use Illuminate\Http\Request;
 use App\Models\BankDetail;
 use App\Models\Employee;
@@ -34,7 +35,7 @@ class EmployeeBankAccountController extends Controller
                 "remarks" => "required"
             ]);
 
-            $employeeBankId = BankDetail::where('description', 'Savings Account')
+            $employeeBankId = BankAccountType::where('description', 'Savings Account')
                 ->value('id');
             $employee = Employee::where("employee_number", $employee_number)->first();
              $employee->bank_details()->create([
