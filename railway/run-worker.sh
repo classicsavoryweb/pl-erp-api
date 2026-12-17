@@ -4,4 +4,5 @@ for i in 1 2 3 4; do
     php artisan queue:work --queue=default --sleep=3 --timeout=3900 --tries=1
     sleep 1
   done &
+done
 wait
