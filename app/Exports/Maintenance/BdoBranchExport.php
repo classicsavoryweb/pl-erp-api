@@ -15,17 +15,38 @@ class BdoBranchExport implements FromCollection, WithHeadings
         $this->branches = $branches;
     }
 
-    public function collection()
+   public function collection()
     {
-        return $this->branches->map(function ($branch) {
-            return [
-                $branch->branch_name,
-                $branch->branch_address,
-                $branch->address_name,
-                $branch->position,
-                $branch->contact
-            ];
-        });
+        $data = collect();
+
+        foreach ($this->branches as $branch) {
+
+            if ($branch->branches->isEmpty()) {
+                $data->push([
+                    $branch->branch_name,
+                    $branch->branch_address,
+                    $branch->address_name,
+                    $branch->position,
+                    $branch->contact,
+                    ''
+                ]);
+
+                continue;
+            }
+
+            foreach ($branch->branches as $assignedBranch) {
+                $data->push([
+                    $branch->branch_name,
+                    $branch->branch_address,
+                    $branch->address_name,
+                    $branch->position,
+                    $branch->contact,
+                    $assignedBranch->photoline_branch->name ?? ''
+                ]);
+            }
+        }
+
+        return $data;
     }
 
     public function headings(): array
@@ -35,7 +56,8 @@ class BdoBranchExport implements FromCollection, WithHeadings
             "Branch Address",
             "Address Name",
             "Position",
-            "Contact"
+            "Contact",
+            "Assigned Photoline Branch"
         ];
     }
 }
