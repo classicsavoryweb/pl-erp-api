@@ -15,7 +15,7 @@ class BdoBranchController extends Controller
         try {
             $perPage = $request->per_page ?? 10;
 
-            $branches = BdoBranch::with(["branches"]);
+            $branches = BdoBranch::with(["branches.photoline_branch"]);
 
             if ($request->has(["column_type", "key_word"])) {
                 $branches = $branches->where($request->column_type, "LIKE", "%" . $request->key_word . "%");
